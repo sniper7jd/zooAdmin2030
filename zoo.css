@@ -1,0 +1,273 @@
+:root {
+    --bg-color: #1a1c20;
+    --panel-bg: #2a2d35;
+    --text-color: #e0e0e0;
+    --border-color: #444;
+    --accent-color: #00aaff;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --orange: #f39c12;
+    --yellow: #f1c40f;
+    --info-text: #95a5a6;
+
+    /* Animal Theme Colors */
+    --lion-color: #f39c12;
+    --tiger-color: #e67e22;
+    --bear-color: #8d6e63;
+    --panda-color: #bdc3c7;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+h1 {
+    color: var(--accent-color);
+    margin: 0;
+}
+
+#clock-container {
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 5px 15px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 0.9em;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    align-items: start; /* This stops panels from stretching vertically */
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky; /* Makes the sidebar stick on scroll */
+    top: 20px;
+}
+
+.panel {
+    background-color: var(--panel-bg);
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Animal Panel Color Coding */
+.animal-panel.lion-theme { border-left: 5px solid var(--lion-color); }
+.animal-panel.tiger-theme { border-left: 5px solid var(--tiger-color); }
+.animal-panel.bear-theme { border-left: 5px solid var(--bear-color); }
+.animal-panel.panda-theme { border-left: 5px solid var(--panda-color); }
+
+.panel h3 {
+    margin-top: 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.icon {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.control-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #3a3d45;
+}
+
+.panel > .control-group:last-of-type {
+    border-bottom: none;
+}
+
+.status, .status-feed {
+    font-weight: bold;
+    text-align: center;
+}
+
+.status.locked, .status.inactive { color: var(--orange); }
+.status.unlocked, .status.active { color: var(--green); }
+.status-feed .warning { color: var(--yellow); }
+.status-feed .error { color: var(--red); font-weight: bold; }
+
+.info {
+    font-size: 0.8em;
+    color: var(--info-text);
+}
+
+/* Sprinkler Redesign */
+.control-group.sprinkler {
+    grid-template-columns: 1fr 1.5fr auto;
+}
+
+.sprinkler-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+.sprinkler-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sprinkler-schedule {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.schedule-select {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.schedule-select:disabled {
+    opacity: 0.5;
+    background-color: #3a3d45;
+}
+
+.control-button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    justify-self: end;
+}
+
+.control-button:hover {
+    background-color: #0077cc;
+}
+
+.control-button.danger { background-color: var(--red); }
+.control-button.danger:hover { background-color: #c0392b; }
+.control-button.warning { background-color: var(--orange); }
+.control-button.warning:hover { background-color: #d35400; }
+.control-button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+/* Master Controls */
+.master-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: stretch;
+    flex-grow: 1;
+}
+
+/* Activity Log */
+#activity-log {
+    grid-column: 1 / -1; /* Make log span full width of its container */
+}
+#log-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    height: 150px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column-reverse; /* Newest on top */
+}
+
+#log-list li {
+    padding: 8px 5px;
+    border-bottom: 1px solid #3a3d45;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+}
+#log-list li:first-child {
+    border-bottom: none;
+}
+.log-time {
+    color: var(--info-text);
+    margin-right: 15px;
+    font-family: monospace;
+}
+.log-icon {
+    margin-right: 10px;
+}
+
+/* Modal Styling */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background-color: var(--panel-bg);
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    width: 300px;
+    border: 1px solid var(--border-color);
+}
+.modal-content h4 { margin-top: 0; }
+.modal-content p { margin-bottom: 20px; }
+#pin-input {
+    width: 80%;
+    padding: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.5em;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 5px;
+}
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+}
+.hidden {
+    display: none;
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoo Architect 2030 - Admin Console</title>
+    <link rel="stylesheet" href="zoo.css">
+</head>
+<body>
+    <header>
+        <h1>Zoo Architect 2030</h1>
+        <h2>Systems Admin Console</h2>
+        <div id="clock-container">
+            <span id="current-datetime">--</span>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <div class="main-content">
+            <section class="panel animal-panel lion-theme" data-pen="lion">
+                <h3><span class="icon">🦁</span> Lion Enclosure</h3>
+                <div class="control-group">
+                    <label>🔒 Gate Lock</label>
+                    <span class="status" id="lion-lock-status">--</span>
+                    <button class="control-button" data-action="toggleLock">Unlock</button>
+                </div>
+                <div class="control-group">
+                    <label>🍖 Feeding System</label>
+                    <span class="status-feed" id="lion-feed-status">Last Fed: --</span>
+                    <button class="control-button" data-action="feed">Feed Now</button>
+                </div>
+            </section>
+
+            <section class="panel animal-panel tiger-theme" data-pen="tiger">
+                <h3><span class="icon">🐯</span> Tiger Enclosure</h3>
+                <div class="control-group">
+                    <label>🔒 Gate Lock</label>
+                    <span class="status" id="tiger-lock-status">--</span>
+                    <button class="control-button" data-action="toggleLock">Unlock</button>
+                </div>
+                <div class="control-group">
+                    <label>🍖 Feeding System</label>
+                    <span class="status-feed" id="tiger-feed-status">Last Fed: --</span>
+                    <button class="control-button" data-action="feed">Feed Now</button>
+                </div>
+            </section>
+
+            <section class="panel animal-panel bear-theme" data-pen="bear">
+                <h3><span class="icon">🐻</span> Bear Enclosure</h3>
+                <div class="control-group">
+                    <label>🔒 Gate Lock</label>
+                    <span class="status" id="bear-lock-status">--</span>
+                    <button class="control-button" data-action="toggleLock">Unlock</button>
+                </div>
+                <div class="control-group">
+                    <label>🥬 Feeding System</label>
+                    <span class="status-feed" id="bear-feed-status">Last Fed: --</span>
+                    <button class="control-button" data-action="feed">Feed Now</button>
+                </div>
+            </section>
+
+            <section class="panel animal-panel panda-theme" data-pen="panda">
+                <h3><span class="icon">🐼</span> Panda Enclosure</h3>
+                <div class="control-group">
+                    <label>🔒 Gate Lock</label>
+                    <span class="status" id="panda-lock-status">--</span>
+                    <button class="control-button" data-action="toggleLock">Unlock</button>
+                </div>
+                <div class="control-group">
+                    <label>🥬 Feeding System</label>
+                    <span class="status-feed" id="panda-feed-status">Last Fed: --</span>
+                    <button class="control-button" data-action="feed">Feed Now</button>
+                </div>
+            </section>
+            
+            <section class="panel" id="activity-log">
+                <h3><span class="icon">📜</span> Activity Log</h3>
+                <ul id="log-list">
+                    </ul>
+           </section>
+        </div>
+
+        <aside class="sidebar">
+            <section class="panel" id="sprinkler-controls">
+                <h3><span class="icon">💧</span> Sprinkler Systems</h3>
+                <div class="control-group sprinkler" data-zone="savanna">
+                    <label>Savanna Zone</label>
+                    <div class="sprinkler-details">
+                        <div class="sprinkler-info">
+                             <span class="status" id="savanna-sprinkler-status">--</span>
+                             <span class="info" id="savanna-sprinkler-last-run">Last Run: Never</span>
+                             <span class="info" id="savanna-sprinkler-duration">Duration: --</span>
+                        </div>
+                        <div class="sprinkler-schedule">
+                            <input type="checkbox" class="schedule-enable-checkbox" data-zone="savanna" id="savanna-schedule-enable">
+                            <select class="schedule-select hour-select" data-zone="savanna"></select>
+                            <span>:</span>
+                            <select class="schedule-select minute-select" data-zone="savanna"></select>
+                        </div>
+                    </div>
+                    <button class="control-button" data-action="toggleSprinkler">Activate</button>
+                </div>
+                <div class="control-group sprinkler" data-zone="jungle">
+                    <label>Jungle Zone</label>
+                    <div class="sprinkler-details">
+                        <div class="sprinkler-info">
+                             <span class="status" id="jungle-sprinkler-status">--</span>
+                             <span class="info" id="jungle-sprinkler-last-run">Last Run: Never</span>
+                             <span class="info" id="jungle-sprinkler-duration">Duration: --</span>
+                        </div>
+                        <div class="sprinkler-schedule">
+                            <input type="checkbox" class="schedule-enable-checkbox" data-zone="jungle" id="jungle-schedule-enable">
+                            <select class="schedule-select hour-select" data-zone="jungle"></select>
+                            <span>:</span>
+                            <select class="schedule-select minute-select" data-zone="jungle"></select>
+                        </div>
+                    </div>
+                    <button class="control-button" data-action="toggleSprinkler">Activate</button>
+                </div>
+                 <div class="control-group sprinkler" data-zone="tundra">
+                    <label>Tundra Zone</label>
+                    <div class="sprinkler-details">
+                        <div class="sprinkler-info">
+                             <span class="status" id="tundra-sprinkler-status">--</span>
+                             <span class="info" id="tundra-sprinkler-last-run">Last Run: Never</span>
+                             <span class="info" id="tundra-sprinkler-duration">Duration: --</span>
+                        </div>
+                        <div class="sprinkler-schedule">
+                            <input type="checkbox" class="schedule-enable-checkbox" data-zone="tundra" id="tundra-schedule-enable">
+                            <select class="schedule-select hour-select" data-zone="tundra"></select>
+                            <span>:</span>
+                            <select class="schedule-select minute-select" data-zone="tundra"></select>
+                        </div>
+                    </div>
+                    <button class="control-button" data-action="toggleSprinkler">Activate</button>
+                </div>
+            </section>
+            
+            <section class="panel" id="master-controls">
+                <h3><span class="icon">⚙️</span> Master Controls</h3>
+                <div class="master-control-group">
+                    <button class="control-button" data-action="lockAll">Lock All Gates</button>
+                    <button class="control-button danger" data-action="unlockAll">Unlock All Gates</button>
+                    <button class="control-button warning" data-action="activateAllSprinklers">Activate All Sprinklers</button>
+                </div>
+            </section>
+        </aside>
+
+    </main>
+
+    <div id="pin-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h4><span class="icon">⚠️</span> Override Required</h4>
+            <p id="pin-message">Action requires authorization.</p>
+            <input type="password" id="pin-input" placeholder="Enter 4-Digit PIN" maxlength="4">
+            <div class="modal-actions">
+                <button id="pin-cancel" class="control-button">Cancel</button>
+                <button id="pin-submit" class="control-button danger">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="sound-click" src="sounds/click.wav" preload="auto"></audio>
+    <audio id="sound-lock" src="sounds/lock.wav" preload="auto"></audio>
+    <audio id="sound-unlock" src="sounds/unlock.wav" preload="auto"></audio>
+    <audio id="sound-success" src="sounds/success.wav" preload="auto"></audio>
+    <audio id="sound-warning" src="sounds/warning.wav" preload="auto"></audio>
+    <audio id="sound-sprinkler" src="sounds/sprinkler.wav" preload="auto"></audio>
+
+    <script src="zoo.js"></script>
+</body>
+</html>

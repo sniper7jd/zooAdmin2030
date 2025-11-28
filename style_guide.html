@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoo Architect 2030 - Style Guide</title>
+    <style>
+        :root {
+            --bg-color: #1a1c20;
+            --panel-bg: #2a2d35;
+            --text-color: #e0e0e0;
+            --border-color: #444;
+            --accent-color: #00aaff;
+            --green: #2ecc71;
+            --red: #e74c3c;
+            --orange: #f39c12;
+            --yellow: #f1c40f;
+            --lion-color: #f39c12;
+            --tiger-color: #e67e22;
+            --bear-color: #8d6e63;
+            --panda-color: #bdc3c7;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 70ch;
+            margin: 1rem auto 0;
+        }
+
+        section {
+            background-color: var(--panel-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-top: 0;
+            margin-bottom: 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        /* Typography Section */
+        .type-showcase {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 6px;
+        }
+        .type-showcase h3 {
+            margin-top: 0;
+            color: #aaa;
+            font-size: 0.9rem;
+            font-weight: normal;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+        .type-showcase .h1-example { font-size: 2rem; color: var(--accent-color); margin: 0.5rem 0;}
+        .type-showcase .h3-example { font-size: 1.25rem; font-weight: 600; margin: 0.5rem 0;}
+        .type-showcase .label-example { font-size: 1rem; margin: 0.5rem 0;}
+        .type-showcase .status-example { font-size: 1rem; font-weight: bold; text-transform: uppercase; color: var(--orange); margin: 0.5rem 0;}
+        .type-showcase .info-example { font-size: 0.8rem; color: #95a5a6; margin: 0.5rem 0;}
+
+        /* Color Section */
+        .color-swatch {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--bg-color);
+        }
+        .swatch-preview {
+            height: 100px;
+        }
+        .swatch-info {
+            padding: 1rem;
+        }
+        .swatch-info h4 {
+            margin: 0 0 0.5rem 0;
+        }
+        .swatch-info p {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin: 0.25rem 0;
+        }
+
+        /* Layout Section */
+        .layout-demo {
+            background-color: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px dashed var(--border-color);
+            position: relative;
+        }
+        .layout-demo::before { content: '20px Gap/Padding'; color: #888; position: absolute; top: 5px; left: 5px; font-size: 0.7rem; }
+        .panel-demo {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 6px;
+            position: relative;
+        }
+        .panel-demo::before { content: 'Panel (20px Padding)'; color: #888; position: absolute; top: 5px; left: 5px; font-size: 0.7rem; }
+        .control-group-demo {
+            border: 1px dashed #666;
+            padding: 15px 0;
+            text-align: center;
+            color: #aaa;
+        }
+
+        /* Controls Section */
+        .controls-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+        .sg-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-size: 1rem;
+        }
+        .sg-button:hover { background-color: #0077cc; }
+        .sg-button.danger { background-color: var(--red); }
+        .sg-button.danger:hover { background-color: #c0392b; }
+        .sg-button.warning { background-color: var(--orange); }
+        .sg-button.warning:hover { background-color: #d35400; }
+        .sg-button:disabled { background-color: #555; cursor: not-allowed; }
+        
+        /* Sound Section */
+        .sound-guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .sound-item {
+            background-color: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 6px;
+        }
+        .sound-item h4 { margin: 0 0 0.5rem 0; color: var(--accent-color); }
+        .sound-item p { margin: 0 0 1rem 0; font-size: 0.9rem; color: #aaa; }
+        .sound-item code {
+            background-color: #000;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        /* Evaluation Section */
+        .evaluation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .evaluation-grid h3 {
+            color: var(--green);
+        }
+        .evaluation-grid .improvements h3 {
+            color: var(--yellow);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Zoo Architect 2030</h1>
+            <h2>A Visual Style Guide</h2>
+            <p>The Zoo Architect 2030 dashboard is a mission-critical tool designed for clarity, efficiency, and safety. The user interface prioritizes at-a-glance information, immediate feedback, and deliberate actions to prevent errors. A dark theme was chosen to reduce eye strain and to allow critical status indicators to stand out prominently.</p>
+        </header>
+
+        <section id="typography">
+            <h2>🔡 Typography</h2>
+            <p>Typography is chosen for maximum readability and a native feel, using a system font stack to ensure fast load times and a familiar UI.</p>
+            <div class="type-showcase">
+                <h3>H1 & H2 - Main Titles</h3>
+                <p class="h1-example">Zoo Architect 2030</p>
+                <h3>H3 - Panel Titles</h3>
+                <p class="h3-example">🦁 Lion Enclosure</p>
+                <h3>Label - Control Descriptions</h3>
+                <p class="label-example">🔒 Gate Lock</p>
+                <h3>Status - State Indicators</h3>
+                <p class="status-example">LOCKED</p>
+                <h3>Info - Supplementary Text</h3>
+                <p class="info-example">Last Run: 11:30 PM</p>
+            </div>
+        </section>
+
+        <section id="color">
+            <h2>🎨 Color Palette</h2>
+            <h3>Primary Palette</h3>
+            <div class="grid">
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--bg-color);"></div><div class="swatch-info"><h4>Background</h4><p>#1a1c20</p></div></div>
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--panel-bg);"></div><div class="swatch-info"><h4>Panel Background</h4><p>#2a2d35</p></div></div>
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--text-color);"></div><div class="swatch-info"><h4>Text</h4><p>#e0e0e0</p></div></div>
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--accent-color);"></div><div class="swatch-info"><h4>Primary Accent</h4><p>#00aaff</p></div></div>
+            </div>
+            <h3 style="margin-top: 2rem;">Status & Semantic Colors</h3>
+            <div class="grid">
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--green);"></div><div class="swatch-info"><h4>Green (Success)</h4><p>#2ecc71</p></div></div>
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--orange);"></div><div class="swatch-info"><h4>Orange (Warning)</h4><p>#f39c12</p></div></div>
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--red);"></div><div class="swatch-info"><h4>Red (Danger)</h4><p>#e74c3c</p></div></div>
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--yellow);"></div><div class="swatch-info"><h4>Yellow (Attention)</h4><p>#f1c40f</p></div></div>
+            </div>
+             <h3 style="margin-top: 2rem;">Animal Theme Colors</h3>
+            <div class="grid">
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--lion-color);"></div><div class="swatch-info"><h4>Lion</h4><p>#f39c12</p></div></div>
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--tiger-color);"></div><div class="swatch-info"><h4>Tiger</h4><p>#e67e22</p></div></div>
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--bear-color);"></div><div class="swatch-info"><h4>Bear</h4><p>#8d6e63</p></div></div>
+                <div class="color-swatch"><div class="swatch-preview" style="background-color: var(--panda-color);"></div><div class="swatch-info"><h4>Panda</h4><p>#bdc3c7</p></div></div>
+            </div>
+        </section>
+        
+        <section id="layout">
+            <h2>📏 Layout & Spacing</h2>
+            <p>The layout is based on a responsive CSS Grid system. The core spacing unit is <strong>20px</strong>, used for gaps between panels and for panel padding to create a consistent rhythm.</p>
+            <div class="layout-demo">
+                <div class="panel-demo">
+                    <div class="control-group-demo">Control Group (15px Vertical Padding)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="controls">
+            <h2>🕹️ Controls & Interactivity</h2>
+            <p>Interactive elements are consistent and provide clear feedback. Color is used to signify the intent and risk level of an action.</p>
+            <div class="controls-grid">
+                <button class="sg-button">Standard Action</button>
+                <button class="sg-button warning">Warning Action</button>
+                <button class="sg-button danger">Danger Action</button>
+                <button class="sg-button" disabled>Disabled Action</button>
+            </div>
+        </section>
+        
+        <section id="sounds">
+            <h2>🎵 Sound & Auditory Feedback</h2>
+            <p>Sounds provide immediate, non-visual confirmation of user actions, enhancing the sense of responsiveness and reinforcing the importance of critical operations. All sounds should be short, clear, and contextually appropriate.</p>
+            <div class="sound-guide-grid">
+                <div class="sound-item">
+                    <h4>Standard Click</h4>
+                    <p>A subtle click for all standard button presses.</p>
+                    <code>playSound('sound-click')</code>
+                </div>
+                <div class="sound-item">
+                    <h4>Success</h4>
+                    <p>A positive chime for completed tasks (e.g., feeding).</p>
+                    <code>playSound('sound-success')</code>
+                </div>
+                 <div class="sound-item">
+                    <h4>Warning</h4>
+                    <p>A beep when an action requires user confirmation (PIN modal).</p>
+                    <code>playSound('sound-warning')</code>
+                </div>
+                <div class="sound-item">
+                    <h4>Mechanical</h4>
+                    <p>Thematic sounds for physical actions like locking/unlocking.</p>
+                    <code>playSound('sound-lock')</code>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; color: #aaa; font-size: 0.9rem;"><strong>Implementation Note:</strong> All audio elements are preloaded in the HTML and triggered via the global <code>playSound(soundId)</code> JavaScript function to ensure instant feedback.</p>
+        </section>
+
+        <section id="evaluation">
+            <h2>🔬 Design Evaluation & Retrospective</h2>
+            <div class="evaluation-grid">
+                <div class="strengths">
+                    <h3>Strengths</h3>
+                    <ul>
+                        <li><strong>High Clarity:</strong> The use of strong semantic colors, icons, and a dark background makes critical status information immediately obvious.</li>
+                        <li><strong>Logical Grouping:</strong> Grouping controls by animal into distinct panels makes the interface intuitive and reduces cognitive load.</li>
+                        <li><strong>Built-in Safety:</strong> The PIN modal for dangerous actions and the disabling of inapplicable buttons are effective for preventing critical errors.</li>
+                    </ul>
+                </div>
+                <div class="improvements">
+                    <h3>Areas for Improvement</h3>
+                    <ul>
+                        <li><strong>Data Visualization:</strong> The "Last Fed" status is text-based. A future iteration could include a visual timer to make "Feeding Due" warnings more apparent.</li>
+                        <li><strong>Accessibility:</strong> A thorough check on color contrast ratios should be performed to ensure compliance with WCAG standards for all users.</li>
+                        <li><strong>Keyboard Navigation:</strong> The interface is primarily mouse-driven. Enhancing focus states and ensuring a logical tab order would improve usability.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>
